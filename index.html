@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock Your Link </title>
+    <meta name="description"
+        content="Complete simple steps to unlock your exclusive content link. Follow on YouTube and Discord to proceed.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="password-gate" class="gate-overlay">
+        <div class="gate-content glass">
+            <div class="gate-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2>Protected Content</h2>
+            <p>Please enter the access password to view this website.</p>
+            <div class="gate-input-group">
+                <i class="fas fa-key gate-input-icon"></i>
+                <input type="password" id="gate-password-input" placeholder="Enter password">
+            </div>
+            <p id="gate-error-message" class="error-text" style="display: none;">Incorrect password. Try again!</p>
+            <button id="btn-submit-password" class="btn-unlock active" style="margin-top: 15px;">
+                <span>Submit</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-wrapper">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="bg-orb-container">
+            <div class="bg-orb orb-purple"></div>
+            <div class="bg-orb orb-blue"></div>
+            <div class="bg-orb orb-cyan"></div>
+        </div>
+    </div>
+
+    <div id="__ab_bait" class="ad ads adsbox ad-banner ad-unit doubleclick advertisement pub_300x250 text-ad sponsor"
+        style="width:1px;height:1px;position:absolute;left:-10000px;top:-10000px;opacity:0;pointer-events:none;"
+        aria-hidden="true">&nbsp;</div>
+
+    <main class="container">
+        <div class="card glass">
+            <div class="card-header">
+                <div class="icon-box-main">
+                    <i class="fas fa-lock-open"></i>
+                </div>
+                <h1>Unlock Link</h1>
+                <p>Complete the actions below to get your exclusive access link.</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-item" id="step-yt">
+                    <div class="step-info">
+                        <div class="step-icon yt">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="step-text">
+                            <h3>Subscribe On YouTube</h3>
+                            <p>Support the channel to unlock</p>
+                        </div>
+                    </div>
+                    <a href="https://www.youtube.com/@ligermoen?sub_confirmation=1" target="_blank"
+                        class="btn-action btn-yt" id="btn-yt">
+                        <span>Subscribe</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+
+                <div class="step-item" id="step-discord">
+                    <div class="step-info">
+                        <div class="step-icon discord">
+                            <i class="fab fa-discord"></i>
+                        </div>
+                        <div class="step-text">
+                            <h3>Join On Discord</h3>
+                            <p>Connect with the community</p>
+                        </div>
+                    </div>
+                    <a href="https://discord.gg/6QDtdeBTNG" target="_blank" class="btn-action btn-discord"
+                   
+                    <a href="https://discord.gg/6QDtdeBTNG" target="_blank" class="btn-action btn-discord"
+                        id="btn-discord">
+                        <span>Join Now</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+
+                <div class="step-item" id="step-captcha">
+                    <div class="step-info">
+                        <div class="step-icon captcha">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="step-text">
+                            <h3>Human Verification</h3>
+                            <p>Verify you are not a bot</p>
+                        </div>
+                    </div>
+                    <button class="btn-action btn-captcha" id="btn-captcha">
+                        <span>Verify</span>
+                        <i class="fas fa-shield-halved"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-labels">
+                    <span id="progress-text">Unlock Progress 0/3</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+
+            <button class="btn-unlock disabled" id="btn-unlock" disabled>
+                <i class="fas fa-lock"></i>
+                <span>Unlock Link</span>
+                <i class="fas fa-external-link-alt"></i>
+            </button>
+
+        </div>
+    </main>
+
+    <div id="not-subscribed-modal" class="modal-overlay">
+        <div class="modal-content glass not-sub-modal">
+            <div class="modal-icon not-sub-icon">
+                <div class="warning-pulse">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+            </div>
+            <h2>You Haven't Subscribed! ⚠️</h2>
+            <p>We couldn't verify your subscription to our YouTube channel. Please subscribe and try again to unlock
+                your link.</p>
+            <div class="modal-note">
+                <i class="fas fa-info-circle"></i>
+                <span><b>Note:</b> If you just subscribed, it might take 30-60s for YouTube API to sync. Also, ensure your subscriptions are <b>Public</b>.</span>
+            </div>
+            <div class="not-sub-actions">
+                <a href="https://www.youtube.com/@ligermoen?sub_confirmation=1" target="_blank"
+                    class="btn-subscribe-now" id="btn-modal-subscribe">
+                    <i class="fab fa-youtube"></i>
+                    <span>Subscribe Now</span>
+                </a>
+                <button class="btn-try-again" id="btn-try-again">
+                    <i class="fas fa-rotate-right"></i>
+                    <span>I've Subscribed, Try Again</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="bell-icon-modal" class="modal-overlay">
+        <div class="modal-content glass bell-modal">
+            <div class="modal-icon bell-icon-warn">
+                <div class="bell-pulse">
+                    <i class="fas fa-bell"></i>
+                </div>
+            </div>
+            <h2>Turn On Notifications! 🔔</h2>
+            <p>You've subscribed, but you forgot to <b>Turn On the Bell Icon</b>. Please enable All Notifications to continue.</p>
+            <div class="modal-note">
+                <i class="fas fa-info-circle"></i>
+                <span><b>Note:</b> Notification status check requires your account to be publicly visible in our database.</span>
+            </div>
+            <div class="not-sub-actions">
+                <a href="https://www.youtube.com/@ligermoen" target="_blank"
+                    class="btn-subscribe-now bell-btn" id="btn-modal-bell">
+                    <i class="fas fa-bell"></i>
+                    <span>Open YouTube and Select 'All' 🔔</span>
+                </a>
+                <button class="btn-try-again" id="btn-bell-try-again">
+                    <i class="fas fa-check-double"></i>
+                    <span>Done, It's On</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="adblock-modal" class="modal-overlay">
+        <div class="modal-content glass adblock-modal-box">
+            <div class="adblock-shield-icon">
+                <div class="shield-pulse">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+            </div>
+
+            <h2>Ad-Blocker Detected</h2>
+            <p class="adblock-subtitle">We've detected an active ad-blocker on your browser. This site requires ads to
+                stay free. Please disable your ad-blocker and refresh the page to continue.</p>
+
+            <div class="adblock-steps">
+                <div class="adblock-step">
+                    <div class="step-num">1</div>
+                    <div class="step-desc">Click your ad-blocker extension icon in the browser toolbar</div>
+                </div>
+                <div class="adblock-step">
+                    <div class="step-num">2</div>
+                    <div class="step-desc">Disable or pause it for this site</div>
+                </div>
+                <div class="adblock-step">
+                    <div class="step-num">3</div>
+                    <div class="step-desc">Click the button below to reload</div>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="btn-refresh btn-adblock-refresh">
+                <i class="fas fa-rotate-right"></i>
+                <span>I've Disabled It — Refresh Now</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="captcha-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <div class="modal-icon captcha-icon">
+                <div class="captcha-pulse">
+                    <i class="fas fa-spinner fa-spin" id="captcha-spinner"></i>
+                    <i class="fas fa-check" id="captcha-success-icon" style="display:none;"></i>
+                </div>
+            </div>
+            <h2 id="captcha-title">Verifying...</h2>
+            <p id="captcha-status">Checking browser integrity & network stability.</p>
+        </div>
+    </div>
+
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script src="ads.js"></script>
+    <script src="adblock-detector.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
